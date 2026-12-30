@@ -25,6 +25,7 @@ import { toFlowGraph, toMermaid } from './flow.js';
 export { REGISTRY, getComponent, isKnownComponent } from './registry.js';
 export { WiremarkError, NotImplementedError } from './errors.js';
 export { toFlowGraph, toMermaid };
+export { checkClosedFlow } from './closed-flow.js';
 
 /**
  * Parse wiremark source into a validated Document (AST + diagnostics).
