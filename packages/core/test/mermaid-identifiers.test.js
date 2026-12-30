@@ -112,3 +112,16 @@ test('Mermaid preserves the topology of a larger deterministic collision cohort'
     from: aliases.get(edge.from), to: aliases.get(edge.to), label: edge.label,
   })));
 });
+
+test('Mermaid keeps each caption on one edge without changing the source graph', () => {
+  for (const separator of ['\n', '\r', '\r\n', '\u2028', '\u2029']) {
+    const graph = {
+      nodes: [{ id: 'entry' }, { id: 'exit' }],
+      edges: [{ from: 'entry', to: 'exit', label: 'First' + separator + 'Second' }],
+    };
+    const before = JSON.stringify(graph);
+    assert.deepEqual(emitted(toMermaid(graph)).edges,
+      [{ from: 'entry', to: 'exit', label: 'First Second' }]);
+    assert.equal(JSON.stringify(graph), before);
+  }
+});
